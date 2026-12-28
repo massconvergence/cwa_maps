@@ -555,7 +555,7 @@ for row in region_boxes.itertuples():
                         bbox=dict(
                         facecolor="white", alpha=1, edgecolor="black"
                         ))
-                plt.savefig("C:/Users/ecolo/Documents/SavedMaps/" + wfo + "_hazards.png", dpi = 100)
+                plt.savefig("savedMaps/" + wfo + "_hazards.png", dpi = 100)
 
                 print(wfo + " WWA Map Saved!")
                 plt.close()
