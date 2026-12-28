@@ -1,0 +1,37 @@
+name: Run script
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch: 
+
+permissions: 
+  contents: write
+
+jobs: 
+  build-and-push:
+    runs-on: ubuntu-latest
+
+    steps: 
+    #1. Check repo
+    - name: Check repo
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Install dependencies
+      run: pip install geopandas
+      run: pip install pandas 
+      run: pip install numpy
+      run: pip install matplotlib
+
+
+    - name: run script
+      run: python script.py
+
+    - name: commit and push change
+      run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@https://github.com"
+          git add .
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update generated files" && git push)
