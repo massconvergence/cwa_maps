@@ -8,7 +8,6 @@ import matplotlib.patches as mpatches
 import math
 import textwrap as tw
 import time 
-import requests
 import gc
 from datetime import datetime, timezone
 
