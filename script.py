@@ -303,7 +303,7 @@ cwa_bboxes_HI = pd.DataFrame(cwa_bounding_boxes_HI, columns = ["WFO", "MinLat", 
 
 countyBoundariesURL = "https://raw.githubusercontent.com/loganpowell/census-geojson/refs/heads/master/GeoJSON/500k/2022/county.json"
 stateBoundariesURL = "https://raw.githubusercontent.com/loganpowell/census-geojson/refs/heads/master/GeoJSON/500k/2022/state.json"
-cwaBoundariesFile = "C:/Users/ecolo/OneDrive/Documents/coding projects/wwaMaps/files/nws_CWAs.geojson"
+cwaBoundariesFile = "files/nws_CWAs.geojson"
 
 countyBoundaries = gpd.read_file(countyBoundariesURL)
 stateBoundaries = gpd.read_file(stateBoundariesURL)
